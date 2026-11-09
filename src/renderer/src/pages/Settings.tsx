@@ -206,7 +206,7 @@ export default function Settings(): JSX.Element {
           <Mic className="h-[18px] w-[18px] text-background" />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="text-sm font-medium leading-tight">VoiceType</h1>
+          <h1 className="text-sm font-medium leading-tight">Scribe</h1>
           <p className="text-xs text-shell-muted">
             Dictez n'importe où avec {raccourciLisible(reglages.shortcut)}
           </p>
@@ -261,7 +261,7 @@ export default function Settings(): JSX.Element {
           <Section
             icone={Wand2}
             titre="Transcription"
-            description="L'audio part chez le fournisseur choisi, qui renvoie le texte. Rien n'est conservé par VoiceType."
+            description="L'audio part chez le fournisseur choisi, qui renvoie le texte. Rien n'est conservé par Scribe."
           >
             <div className="grid gap-1.5">
               <Label>Fournisseur</Label>
@@ -398,7 +398,7 @@ export default function Settings(): JSX.Element {
 
             {MAC && reglages.autoPaste && !accessibilite && (
               <Alerte destructif>
-                macOS interdit à VoiceType de frapper ⌘V tant qu'il ne figure pas dans{' '}
+                macOS interdit à Scribe de frapper ⌘V tant qu'il ne figure pas dans{' '}
                 <strong>Réglages Système → Confidentialité et sécurité → Accessibilité</strong>. La
                 dictée fonctionnera, mais le texte restera dans le presse-papiers.{' '}
                 <button
@@ -416,8 +416,8 @@ export default function Settings(): JSX.Element {
             titre="Mises à jour"
             description={
               MAC
-                ? "L'installation automatique exige une application signée par Apple : sur macOS, VoiceType signale la version et renvoie vers la page de téléchargement."
-                : 'VoiceType se met à jour tout seul depuis les versions publiées sur GitHub.'
+                ? "L'installation automatique exige une application signée par Apple : sur macOS, Scribe signale la version et renvoie vers la page de téléchargement."
+                : 'Scribe se met à jour tout seul depuis les versions publiées sur GitHub.'
             }
           >
             <EtatMaj etat={maj} />
@@ -498,7 +498,7 @@ function EtatMaj({ etat }: { etat: UpdateState }): JSX.Element {
       ? 'Vérification manuelle sur la page des versions.'
       : "Disponible seulement depuis l'application installée.",
     verification: 'Recherche en cours…',
-    'a-jour': 'VoiceType est à jour.',
+    'a-jour': 'Scribe est à jour.',
     disponible: 'Une nouvelle version est disponible.',
     telechargement: 'Téléchargement…',
     prete: 'Mise à jour prête à installer.',
@@ -518,7 +518,7 @@ function EtatMaj({ etat }: { etat: UpdateState }): JSX.Element {
         <p className="flex-1 text-xs">{libelle[etat.statut]}</p>
         {MAC ? (
           <a
-            href="https://github.com/Luth-infinity/voicetype/releases"
+            href="https://github.com/Luth-infinity/scribe/releases"
             target="_blank"
             rel="noreferrer"
             className="flex flex-shrink-0 items-center gap-1 text-xs font-medium hover:underline"

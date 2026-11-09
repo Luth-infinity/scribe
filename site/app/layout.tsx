@@ -4,8 +4,8 @@ import './globals.css';
 // Les titres et descriptions sont posés par chaque page : celle-ci ne garde
 // que ce qui vaut pour les deux langues.
 export const metadata: Metadata = {
-  metadataBase: new URL('https://voicetype-app.vercel.app'),
-  title: 'VoiceType',
+  metadataBase: new URL('https://scribe-luth.vercel.app'),
+  title: 'Scribe',
   icons: { icon: '/icon.png' }
 };
 

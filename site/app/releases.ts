@@ -1,6 +1,6 @@
 import type { Langue } from './content';
 
-const DEPOT = 'Luth-infinity/voicetype';
+const DEPOT = 'Luth-infinity/scribe';
 const API = `https://api.github.com/repos/${DEPOT}/releases`;
 
 export const PAGE_VERSIONS = `https://github.com/${DEPOT}/releases`;

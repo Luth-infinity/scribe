@@ -41,7 +41,7 @@ export type Contenu = {
 
 export const fr: Contenu = {
   meta: {
-    title: 'VoiceType — dictez, le texte est déjà collé',
+    title: 'Scribe — dictez, le texte est déjà collé',
     description:
       "Un raccourci, vous parlez, le texte arrive dans la fenêtre où vous étiez. Pour Windows et macOS, avec votre propre clé Whisper."
   },
@@ -81,7 +81,7 @@ export const fr: Contenu = {
   details: [
     [
       'Votre clé, votre facture',
-      "VoiceType n'a pas de serveur et ne revend rien. Vous branchez une clé Groq — gratuite — ou OpenAI, et l'audio va directement chez le fournisseur choisi."
+      "Scribe n'a pas de serveur et ne revend rien. Vous branchez une clé Groq — gratuite — ou OpenAI, et l'audio va directement chez le fournisseur choisi."
     ],
     [
       "Rien n'est conservé",
@@ -122,9 +122,9 @@ export const fr: Contenu = {
     lien: 'Comment obtenir une clé',
     titre: 'Obtenir une clé Groq',
     chapeau:
-      "Cinq minutes, une adresse e-mail, aucune carte bancaire. À la fin vous aurez une suite de caractères commençant par gsk_ à coller dans les réglages de VoiceType.",
+      "Cinq minutes, une adresse e-mail, aucune carte bancaire. À la fin vous aurez une suite de caractères commençant par gsk_ à coller dans les réglages de Scribe.",
     pourquoi:
-      "VoiceType n'a pas de serveur : votre voix part directement chez le service de transcription que vous choisissez, avec votre propre compte. C'est ce qui permet à l'application d'être gratuite et de ne rien conserver — mais il faut cette clé pour que le service sache que c'est bien vous.",
+      "Scribe n'a pas de serveur : votre voix part directement chez le service de transcription que vous choisissez, avec votre propre compte. C'est ce qui permet à l'application d'être gratuite et de ne rien conserver — mais il faut cette clé pour que le service sache que c'est bien vous.",
     etapes: [
       {
         titre: 'Créez un compte sur console.groq.com',
@@ -139,7 +139,7 @@ export const fr: Contenu = {
       {
         titre: 'Créez la clé',
         texte:
-          "Le bouton « Create API Key » ouvre une petite fenêtre qui demande un nom. Il ne sert qu'à vous y retrouver plus tard : « VoiceType » fera très bien l'affaire."
+          "Le bouton « Create API Key » ouvre une petite fenêtre qui demande un nom. Il ne sert qu'à vous y retrouver plus tard : « Scribe » fera très bien l'affaire."
       },
       {
         titre: 'Copiez-la tout de suite',
@@ -147,7 +147,7 @@ export const fr: Contenu = {
           "La clé n'est affichée qu'une seule fois. Copiez-la avant de fermer la fenêtre — si vous la perdez, il n'y a rien à récupérer, il faut en créer une autre et supprimer l'ancienne."
       },
       {
-        titre: 'Collez-la dans VoiceType',
+        titre: 'Collez-la dans Scribe',
         texte:
           "Ouvrez les réglages depuis l'icône dans la zone de notification, section Transcription, champ Clé API. Enregistrez : le raccourci est prêt à servir."
       }
@@ -160,7 +160,7 @@ export const fr: Contenu = {
     openai: {
       titre: 'Et avec OpenAI ?',
       texte:
-        "Le principe est le même sur platform.openai.com/api-keys, mais le compte doit être approvisionné : la transcription y est facturée à la minute d'audio. VoiceType bascule automatiquement sur le bon modèle selon le fournisseur choisi."
+        "Le principe est le même sur platform.openai.com/api-keys, mais le compte doit être approvisionné : la transcription y est facturée à la minute d'audio. Scribe bascule automatiquement sur le bon modèle selon le fournisseur choisi."
     },
     retour: "Retour à l'accueil"
   }
@@ -168,7 +168,7 @@ export const fr: Contenu = {
 
 export const en: Contenu = {
   meta: {
-    title: 'VoiceType — dictate, the text is already pasted',
+    title: 'Scribe — dictate, the text is already pasted',
     description:
       'One shortcut, you speak, the text lands in the window you were in. For Windows and macOS, with your own Whisper key.'
   },
@@ -208,7 +208,7 @@ export const en: Contenu = {
   details: [
     [
       'Your key, your bill',
-      'VoiceType has no server and resells nothing. You plug in a Groq key — free — or an OpenAI one, and the audio goes straight to the provider you chose.'
+      'Scribe has no server and resells nothing. You plug in a Groq key — free — or an OpenAI one, and the audio goes straight to the provider you chose.'
     ],
     [
       'Nothing is kept',
@@ -249,9 +249,9 @@ export const en: Contenu = {
     lien: 'How to get a key',
     titre: 'Getting a Groq key',
     chapeau:
-      'Five minutes, an email address, no credit card. At the end you will have a string starting with gsk_ to paste into the VoiceType settings.',
+      'Five minutes, an email address, no credit card. At the end you will have a string starting with gsk_ to paste into the Scribe settings.',
     pourquoi:
-      'VoiceType has no server: your voice goes straight to the transcription service you choose, on your own account. That is what lets the app be free and keep nothing — but the key is what tells the service it is really you.',
+      'Scribe has no server: your voice goes straight to the transcription service you choose, on your own account. That is what lets the app be free and keep nothing — but the key is what tells the service it is really you.',
     etapes: [
       {
         titre: 'Create an account at console.groq.com',
@@ -266,7 +266,7 @@ export const en: Contenu = {
       {
         titre: 'Create the key',
         texte:
-          'The "Create API Key" button opens a small window asking for a name. It only helps you find it again later: "VoiceType" will do.'
+          'The "Create API Key" button opens a small window asking for a name. It only helps you find it again later: "Scribe" will do.'
       },
       {
         titre: 'Copy it right away',
@@ -274,7 +274,7 @@ export const en: Contenu = {
           'The key is shown only once. Copy it before closing the window — if you lose it there is nothing to recover, you have to create another one and delete the old.'
       },
       {
-        titre: 'Paste it into VoiceType',
+        titre: 'Paste it into Scribe',
         texte:
           'Open the settings from the icon in the notification area, Transcription section, API key field. Save, and the shortcut is ready.'
       }
@@ -287,7 +287,7 @@ export const en: Contenu = {
     openai: {
       titre: 'What about OpenAI?',
       texte:
-        'The principle is the same at platform.openai.com/api-keys, but the account needs credit: transcription there is billed per minute of audio. VoiceType switches to the right model automatically depending on the provider you pick.'
+        'The principle is the same at platform.openai.com/api-keys, but the account needs credit: transcription there is billed per minute of audio. Scribe switches to the right model automatically depending on the provider you pick.'
     },
     retour: 'Back to the home page'
   }

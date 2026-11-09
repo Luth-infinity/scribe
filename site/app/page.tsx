@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: en.meta.description,
   alternates: { canonical: '/', languages: { en: '/', fr: '/fr' } },
   openGraph: {
-    title: 'VoiceType',
+    title: 'Scribe',
     description: en.meta.description,
     images: ['/icon.png'],
     locale: 'en',

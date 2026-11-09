@@ -87,7 +87,7 @@ function EtapeCreation() {
       <rect x="86" y="72" width="86" height="8" rx="4" className="fill-ink-soft opacity-40" />
       <rect x="86" y="92" width="148" height="18" rx="5" className="fill-page stroke-line" />
       <text x="94" y="104.5" className="fill-ink-soft" fontSize="8" fontFamily="monospace">
-        VoiceType
+        Scribe
       </text>
       <rect x="150" y="122" width="84" height="16" rx="8" className="fill-ink" />
       <text
@@ -121,10 +121,10 @@ function EtapeCopie() {
   );
 }
 
-/** Étape 5 — le champ des réglages de VoiceType, pour boucler la boucle. */
+/** Étape 5 — le champ des réglages de Scribe, pour boucler la boucle. */
 function EtapeCollage() {
   return (
-    <svg viewBox="0 0 320 180" className="w-full" role="img" aria-label="VoiceType">
+    <svg viewBox="0 0 320 180" className="w-full" role="img" aria-label="Scribe">
       <rect x="0.5" y="0.5" width="319" height="179" rx="9" className="fill-canvas stroke-line" />
       <line x1="0" y1="38" x2="320" y2="38" className="stroke-line" />
       <rect x="14" y="12" width="16" height="16" rx="5" className="fill-ink" />
@@ -183,7 +183,7 @@ export default function Tutoriel({ t, locale }: { t: Contenu; locale: Langue }) 
                 strokeLinecap="round"
               />
             </svg>
-            VoiceType
+            Scribe
           </a>
           <span className="flex-1" />
           <a

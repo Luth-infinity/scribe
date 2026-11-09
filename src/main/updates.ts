@@ -6,7 +6,7 @@ import type { AppUpdater } from 'electron-updater'
  *
  * Le dépôt GitHub sert de flux : `electron-builder` y publie l'installeur et
  * un `latest.yml`, `electron-updater` lit ce fichier pour savoir si une
- * version plus récente existe. VoiceType n'existant que sous Windows, on peut
+ * version plus récente existe. Scribe n'existant que sous Windows, on peut
  * aller jusqu'à l'installation — pas de signature Apple à obtenir.
  *
  * On ne télécharge ni n'installe jamais sans que quelqu'un l'ait demandé :

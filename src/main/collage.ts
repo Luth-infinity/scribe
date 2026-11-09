@@ -28,7 +28,7 @@ const SIGNATURE = [
 
 const PREPARATION = [
   `$signature = '${SIGNATURE}'`,
-  '$global:VT = Add-Type -MemberDefinition $signature -Name VT -Namespace VoiceType -PassThru',
+  '$global:VT = Add-Type -MemberDefinition $signature -Name VT -Namespace Scribe -PassThru',
   '$global:Z = [UIntPtr]::Zero',
   '$global:CIBLE = [IntPtr]::Zero',
   // Jeton de bonne santé : tant qu'il n'est pas revenu, on ne confie rien à
@@ -100,7 +100,7 @@ function demarrerHote(): void {
 // contente donc de frapper là où le focus se trouve.
 const SCRIPT_REPLI = [
   `$signature = '${SIGNATURE}'`,
-  '$VT = Add-Type -MemberDefinition $signature -Name VT -Namespace VoiceType -PassThru',
+  '$VT = Add-Type -MemberDefinition $signature -Name VT -Namespace Scribe -PassThru',
   '$Z = [UIntPtr]::Zero',
   'Start-Sleep -Milliseconds 110',
   '$VT::keybd_event(0x11,0,0,$Z); $VT::keybd_event(0x56,0,0,$Z); $VT::keybd_event(0x56,0,2,$Z); $VT::keybd_event(0x11,0,2,$Z)',

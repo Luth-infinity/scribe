@@ -3,7 +3,7 @@ import { Reveal } from './reveal';
 import type { Contenu, Langue } from './content';
 import { getReleases, getTelechargements, PAGE_VERSIONS, type Telechargements } from './releases';
 
-const DEPOT = 'https://github.com/Luth-infinity/voicetype';
+const DEPOT = 'https://github.com/Luth-infinity/scribe';
 const SUITE = 'https://luth-apps.vercel.app';
 
 // ─── Fragments ──────────────────────────────────────────────────────────────
@@ -141,7 +141,7 @@ export default async function Vitrine({ t, locale }: { t: Contenu; locale: Langu
         <nav className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3">
           <span className="flex items-center gap-2 font-medium tracking-tight">
             <Micro className="size-5" />
-            VoiceType
+            Scribe
           </span>
           <span className="flex-1" />
           <a href="#fonctions" className="hidden text-sm text-ink-soft hover:text-ink sm:block">
@@ -287,7 +287,7 @@ export default async function Vitrine({ t, locale }: { t: Contenu; locale: Langu
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-3">
           <span className="flex items-center gap-2 text-sm">
             <Micro className="size-4" />
-            VoiceType
+            Scribe
           </span>
           <span className="flex-1" />
           <a

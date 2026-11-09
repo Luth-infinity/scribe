@@ -3,7 +3,7 @@
   "version": "0.2.4",
   "description": "Enregistrez votre voix et collez le texte n'importe où",
   "author": "Lucas",
-  "repository": "https://github.com/Luth-infinity/voicetype",
+  "repository": "https://github.com/Luth-infinity/scribe",
   "main": "out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -41,7 +41,7 @@
   "build": {
     "extends": null,
     "appId": "com.voicetype.app",
-    "productName": "VoiceType",
+    "productName": "Scribe",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -61,7 +61,7 @@
     "publish": {
       "provider": "github",
       "owner": "Luth-infinity",
-      "repo": "voicetype"
+      "repo": "scribe"
     },
     "win": {
       "icon": "assets/icon.ico",
@@ -86,8 +86,8 @@
       "icon": "build/icon.png",
       "extendInfo": {
         "LSUIElement": true,
-        "NSMicrophoneUsageDescription": "VoiceType enregistre votre voix pour la transcrire en texte.",
-        "NSAppleEventsUsageDescription": "VoiceType simule Cmd+V pour coller le texte dans la fenetre active."
+        "NSMicrophoneUsageDescription": "Scribe enregistre votre voix pour la transcrire en texte.",
+        "NSAppleEventsUsageDescription": "Scribe simule Cmd+V pour coller le texte dans la fenetre active."
       },
       "target": [
         {

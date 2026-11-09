@@ -3,7 +3,7 @@ import Tutoriel from '../../tutoriel';
 import { fr } from '../../content';
 
 export const metadata: Metadata = {
-  title: `${fr.cle.titre} — VoiceType`,
+  title: `${fr.cle.titre} — Scribe`,
   description: fr.cle.chapeau,
   alternates: { canonical: '/fr/api-key', languages: { en: '/api-key', fr: '/fr/api-key' } }
 };

@@ -198,7 +198,7 @@ function createSettingsWindow(): void {
     minHeight: 520,
     show: false,
     icon: iconApp,
-    title: 'VoiceType — Paramètres',
+    title: 'Scribe — Paramètres',
     autoHideMenuBar: true,
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#191a1c' : '#fcfcfd',
     webPreferences: {
@@ -244,7 +244,7 @@ function ouvrirParametres(): void {
 function buildTrayMenu(): Menu {
   const maj = updates.currentState()
   const items: Electron.MenuItemConstructorOptions[] = [
-    { label: `VoiceType ${app.getVersion()}`, enabled: false },
+    { label: `Scribe ${app.getVersion()}`, enabled: false },
     { label: `Raccourci : ${currentSettings.shortcut}`, enabled: false },
     { type: 'separator' }
   ]
@@ -267,7 +267,7 @@ function refreshTray(): void {
   if (!tray) return
   tray.setImage(trayIcon())
   tray.setToolTip(
-    isRecording ? 'VoiceType — enregistrement…' : `VoiceType — ${currentSettings.shortcut}`
+    isRecording ? 'Scribe — enregistrement…' : `Scribe — ${currentSettings.shortcut}`
   )
   tray.setContextMenu(buildTrayMenu())
 }

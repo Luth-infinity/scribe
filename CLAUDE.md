@@ -1,4 +1,4 @@
-# VoiceType — repères pour travailler sur ce dépôt
+# Scribe (ex-VoiceType) — repères pour travailler sur ce dépôt
 
 Application Electron de dictée : un raccourci global ouvre un overlay, la voix
 part chez Groq ou OpenAI, le texte revient dans le presse-papiers et se colle
@@ -6,6 +6,23 @@ tout seul dans la fenêtre active. Elle vit dans la zone de notification.
 
 Le code et les commentaires sont **en français**. Les commentaires expliquent
 *pourquoi*, pas *quoi*.
+
+## Le nom : Scribe, plus VoiceType
+
+L'app s'appelait VoiceType jusqu'à la 0.2.4 ; le nom était déjà pris par un
+outil payant. Seul le nom **visible** a changé (`productName`, textes, dépôt,
+site). Trois identifiants gardent volontairement l'ancien nom :
+
+- `name: "voice-type"` : il fixe le dossier d'installation NSIS et
+  `userData` (réglages, clé API). Le changer = installation en double et
+  réglages perdus (voir « Deux installations en parallèle »).
+- `appId` / `setAppUserModelId` `com.voicetype.app` : l'installeur NSIS en
+  déduit son GUID, c'est ce qui lui fait remplacer l'ancienne version.
+- Le dépôt a été renommé `voicetype` → `scribe` : les installations ≤ 0.2.4
+  interrogent encore l'ancien nom, et ne trouvent la mise à jour que grâce à la
+  redirection GitHub. Ne jamais recréer un dépôt `voicetype`, ça la casserait.
+
+L'ancienne adresse `voicetype-app.vercel.app` reste un alias du projet.
 
 ## Structure
 
@@ -39,7 +56,7 @@ Repasser au-dessus de `1.0.0` obligerait tout le monde à réinstaller à la mai
 `electron-updater` ne redescendant jamais d'un numéro.
 
 Il n'y a pas de CI de test. `electron-updater` lit les releases de
-`Luth-infinity/voicetype` : sans release publiée, la vérification échoue en
+`Luth-infinity/scribe` : sans release publiée, la vérification échoue en
 silence et l'application se croit à jour.
 
 1. Bumper `version` dans `package.json`.
@@ -47,7 +64,7 @@ silence et l'application se croit à jour.
 3. Pousser le tag : le workflow construit les deux plateformes et publie.
 4. Redéployer le site (`cd site && vercel --prod`) pour que le journal des
    versions soit à jour tout de suite — il se rattrape sinon en dix minutes.
-   **Puis** `vercel alias set <url-du-déploiement> voicetype-app.vercel.app` :
+   **Puis** `vercel alias set <url-du-déploiement> scribe-luth.vercel.app` :
    l'adresse publique est un alias posé à la main, un déploiement ne la
    déplace pas (le domaine automatique du projet est `voicetype-beta`).
 
@@ -70,7 +87,7 @@ refusant une mise à jour pourtant disponible.
 seul numéro affiché :
 
 ```powershell
-Get-CimInstance Win32_Process -Filter "Name='VoiceType.exe'" | Select-Object -ExpandProperty ExecutablePath | Sort-Object -Unique
+Get-CimInstance Win32_Process -Filter "Name='Scribe.exe'" | Select-Object -ExpandProperty ExecutablePath | Sort-Object -Unique
 ```
 
 Ne plus jamais changer le mode de l'installeur NSIS sans désinstaller d'abord.
@@ -113,7 +130,7 @@ Ne plus jamais changer le mode de l'installeur NSIS sans désinstaller d'abord.
 
 ## Le site
 
-`site/` est la vitrine, déployée sur Vercel (`voicetype-app.vercel.app`, projet
+`site/` est la vitrine, déployée sur Vercel (`scribe-luth.vercel.app`, projet
 `voicetype`) par `vercel --prod` depuis ce dossier. Elle lit les liens de
 téléchargement et le journal des versions sur les releases GitHub : rien n'y
 est écrit à la main, une version publiée suffit à mettre la page à jour.

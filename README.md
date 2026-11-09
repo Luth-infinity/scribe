@@ -1,4 +1,4 @@
-# VoiceType
+# Scribe
 
 Dictée vocale de bureau : un raccourci ouvre le micro par-dessus n'importe quelle application,
 vous parlez, et le texte se colle dans le champ où vous écriviez. Sans compte, sans serveur
@@ -133,7 +133,7 @@ est oublié. Rien n'est envoyé ailleurs que chez le fournisseur de transcriptio
 
 - **Le collage n'atteint pas une application élevée.** Windows interdit à un programme non
   élevé d'injecter des touches dans une fenêtre qui tourne en administrateur. Le texte reste
-  alors dans le presse-papiers, à coller à la main — ou il faut lancer VoiceType élevé aussi.
+  alors dans le presse-papiers, à coller à la main — ou il faut lancer Scribe élevé aussi.
 - **Pas de mise à jour automatique sur macOS**, faute de signature Apple : les réglages
   signalent la nouvelle version et renvoient vers la page des releases.
 - **La version macOS n'a pas été éprouvée** sur une machine réelle à ce jour : elle se
