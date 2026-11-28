@@ -7,6 +7,7 @@ import {
   Menu,
   nativeImage,
   nativeTheme,
+  powerMonitor,
   screen,
   session,
   shell,
@@ -324,7 +325,13 @@ async function toggleRecording(): Promise<void> {
   // `showInactive` : la fenêtre visée garde le focus, sinon le collage
   // automatique atterrirait dans l'overlay.
   overlayWindow?.setBounds(placeOverlay())
+  // Le rang « toujours au-dessus » se perd avec le temps sous Windows : une
+  // autre fenêtre de premier plan (visio, notification, jeu) passe devant, et
+  // `showInactive` réaffiche la barre à son ancien rang, derrière. On le
+  // réaffirme donc à chaque dictée ; `moveTop` ne prend pas le focus.
+  overlayWindow?.setAlwaysOnTop(true, 'screen-saver')
   overlayWindow?.showInactive()
+  overlayWindow?.moveTop()
   reveillerSouris()
   departDictee = Date.now()
   surveillerAffichage()
@@ -397,6 +404,30 @@ function reconstruireOverlay(): void {
   overlayAReconstruire = false
   overlayWindow?.destroy()
   createOverlayWindow()
+}
+
+/** Reconstruit tout de suite, ou à la fin de la dictée en cours. */
+function demanderReconstruction(raison: string): void {
+  noterPerf(`${raison} : overlay reconstruit`)
+  // En pleine dictée, détruire la fenêtre couperait le micro : on attend la fin.
+  if (isRecording) overlayAReconstruire = true
+  else reconstruireOverlay()
+}
+
+/**
+ * Après une veille, un verrouillage ou un écran branché, Windows peut perdre
+ * la surface d'une fenêtre transparente sans que le processus graphique ne
+ * plante : la page continue de se peindre, mais plus rien n'arrive à l'écran.
+ * C'est la barre invisible signalée « au bout d'un moment », alors que le
+ * journal ne montrait aucune alerte. Une fenêtre neuve repart d'une surface
+ * saine ; on regroupe les rafales d'événements (un écran rebranché en émet
+ * plusieurs) en une seule reconstruction.
+ */
+let reconstructionDifferee: NodeJS.Timeout | undefined
+
+function reconstruireApres(raison: string): void {
+  clearTimeout(reconstructionDifferee)
+  reconstructionDifferee = setTimeout(() => demanderReconstruction(raison), 1500)
 }
 
 // ─── Journal de performance ──────────────────────────────────────────────────
@@ -511,10 +542,19 @@ app.whenReady().then(() => {
 
   app.on('child-process-gone', (_, detail) => {
     if (detail.type !== 'GPU') return
-    noterPerf(`processus graphique perdu (${detail.reason}) : overlay reconstruit`)
-    // En pleine dictée, détruire la fenêtre couperait le micro : on attend la fin.
-    if (isRecording) overlayAReconstruire = true
-    else reconstruireOverlay()
+    demanderReconstruction(`processus graphique perdu (${detail.reason})`)
+  })
+
+  powerMonitor.on('resume', () => reconstruireApres('sortie de veille'))
+  powerMonitor.on('unlock-screen', () => reconstruireApres('session déverrouillée'))
+  screen.on('display-added', () => reconstruireApres('écran branché'))
+  screen.on('display-removed', () => reconstruireApres('écran débranché'))
+  // Seuls l'échelle et la résolution comptent : la zone de travail bouge aussi
+  // quand la barre des tâches se masque, sans toucher à la surface.
+  screen.on('display-metrics-changed', (_, __, changes) => {
+    if (changes.includes('scaleFactor') || changes.includes('bounds')) {
+      reconstruireApres('affichage modifié')
+    }
   })
 
   ipcMain.on('perf', (_, marques: Record<string, number>) => {
@@ -523,7 +563,14 @@ app.whenReady().then(() => {
     const detail = Object.entries(marques)
       .map(([nom, ms]) => `${nom}=${Math.round(ms)}ms`)
       .join(' ')
-    noterPerf(`raccourci→micro ${depuisRaccourci}ms  ${detail}`)
+    // L'état de la fenêtre accompagne chaque mesure : si la barre redevient
+    // invisible, la ligne de cette dictée dira si elle était bien au-dessus.
+    const fen = overlayWindow
+    const etatFenetre = fen
+      ? `  visible=${fen.isVisible()} dessus=${fen.isAlwaysOnTop()} ` +
+        `fenetre=${fen.getBounds().x},${fen.getBounds().y}`
+      : ''
+    noterPerf(`raccourci→micro ${depuisRaccourci}ms  ${detail}${etatFenetre}`)
   })
 
   ipcMain.handle('app-version', () => app.getVersion())
